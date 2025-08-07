@@ -50,7 +50,7 @@ pub mod nss_prelude {
     pub use _SECStatus::*;
     include!(concat!(env!("OUT_DIR"), "/nss_prelude.rs"));
 }
-pub use nss_prelude::{SECItem, SECItemArray, SECItemType, SECStatus};
+pub use nss_prelude::{SECFailure, SECItem, SECItemArray, SECItemType, SECStatus, SECSuccess};
 
 #[allow(non_upper_case_globals, clippy::redundant_static_lifetimes)]
 #[allow(clippy::upper_case_acronyms)]

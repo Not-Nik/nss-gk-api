@@ -180,7 +180,7 @@ pub fn secstatus_to_res(code: SECStatus) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use crate::err::{self, is_blocked, secstatus_to_res, Error, PRErrorCode, PR_SetError};
-    use crate::ssl::{SECFailure, SECSuccess};
+    use crate::{SECFailure, SECSuccess};
     use test_fixture::fixture_init;
 
     fn set_error_code(code: PRErrorCode) {
