@@ -4,9 +4,9 @@
 // option. This file may not be copied, modified, or distributed
 // except according to those terms.
 
-use crate::der;
 use crate::err::{IntoResult, Result};
 use crate::init;
+use crate::{der, SymKey};
 
 use crate::p11::PK11_GenerateKeyPair;
 use crate::p11::PK11_PubDeriveWithKDF;
@@ -165,7 +165,7 @@ impl Ecdh {
 // Curve functions
 //
 
-pub fn ecdh(sk: PrivateKey, pk: PublicKey) -> Result<Vec<u8>> {
+pub fn ecdh(sk: PrivateKey, pk: PublicKey) -> Result<SymKey> {
     init();
     let sym_key = unsafe {
         PK11_PubDeriveWithKDF(
@@ -185,6 +185,5 @@ pub fn ecdh(sk: PrivateKey, pk: PublicKey) -> Result<Vec<u8>> {
         .into_result()?
     };
 
-    let key = sym_key.key_data().unwrap();
-    Ok(key.to_vec())
+    Ok(sym_key)
 }
